@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+html, body {
+  background: #0a0908;
+  color: #f4ede4;
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+body {
+  /* Subtle film-grain texture */
+  background-image:
+    radial-gradient(at 20% 0%, rgba(217, 119, 87, 0.08) 0px, transparent 50%),
+    radial-gradient(at 80% 100%, rgba(91, 111, 78, 0.06) 0px, transparent 50%);
+  min-height: 100dvh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(244, 237, 228, 0.15); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(244, 237, 228, 0.25); }
+
+/* Prevent iOS input zoom */
+input, textarea, select {
+  font-size: 16px;
+}
+
+/* Touch-friendly tap targets */
+button {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+/* Hide spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Subtle noise overlay */
+.noise::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Loader dots */
+.loader-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d97757;
+  display: inline-block;
+}
+.loader-dot:nth-child(1) { animation: pulseSoft 1.4s ease-in-out 0s infinite; }
+.loader-dot:nth-child(2) { animation: pulseSoft 1.4s ease-in-out 0.2s infinite; }
+.loader-dot:nth-child(3) { animation: pulseSoft 1.4s ease-in-out 0.4s infinite; }
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 0.3; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1); }
+}
